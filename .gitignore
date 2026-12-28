@@ -1,1 +1,4 @@
 .firebase/
+
+# Generated emails can contain a private postal address
+reports/**/*.applescript

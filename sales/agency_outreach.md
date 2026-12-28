@@ -32,5 +32,5 @@ AI Operator Stack
 --
 Ad/solicitation disclosure: I am reaching out about a paid workflow diagnostic.
 Opt out: reply "no" and I will not contact you again.
-Mailing address: 11909 Glenmore Dr, Coral Springs, FL 33071
+Mailing address: [set OUTREACH_MAILING_ADDRESS privately, never commit it]
 ```

@@ -15,6 +15,10 @@ LOG_DIR = File.join(ROOT, "reports", "gtm", "2026-05-06-money-today")
 LIMIT = Integer(ENV.fetch("LIMIT", "5"))
 DRY_RUN = ENV["CONFIRM_SEND"] != "YES"
 
+# Marketing emails need a postal address. Set it privately; never commit one.
+MAILING_ADDRESS = ENV.fetch("OUTREACH_MAILING_ADDRESS", "").strip
+abort "Not sending: set OUTREACH_MAILING_ADDRESS first (do not commit it)." if !DRY_RUN && MAILING_ADDRESS.empty?
+
 FileUtils.mkdir_p(LOG_DIR)
 
 def read_csv(path)
@@ -58,7 +62,7 @@ def email_body(row)
     "--",
     "Ad/solicitation disclosure: I am reaching out about a paid workflow diagnostic.",
     "Opt out: reply \"no\" and I will not contact you again.",
-    "Mailing address: 11909 Glenmore Dr, Coral Springs, FL 33071"
+    "Mailing address: #{MAILING_ADDRESS}"
   ].join("\n")
 end
 
